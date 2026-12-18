@@ -1,1 +1,95 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101510"><title>POS Master</title><link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/icons.css"></head><body><div class="app-layout"><div class="sidebar-overlay" id="sidebarOverlay"></div><aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-logo">P</div><div class="brand-name">POS<span>Master</span><small>RETAIL MANAGEMENT</small></div></div><div class="nav-label">MAIN MENU</div><nav class="nav-menu"><a class="nav-link active" data-page="Dashboard"><span class="nav-icon"><img src="assets/icons/layout-dashboard.svg"></span>Dashboard</a><a class="nav-link" data-page="Sales"><span class="nav-icon"><img src="assets/icons/shopping-cart.svg"></span>New Sale</a><a class="nav-link" data-page="Orders"><span class="nav-icon"><img src="assets/icons/receipt.svg"></span>Orders</a><a class="nav-link" data-page="Products"><span class="nav-icon"><img src="assets/icons/package.svg"></span>Products</a><a class="nav-link" data-page="Customers"><span class="nav-icon"><img src="assets/icons/users.svg"></span>Customers</a><a class="nav-link" data-page="Suppliers"><span class="nav-icon"><img src="assets/icons/truck.svg"></span>Suppliers</a></nav><div class="nav-label">MANAGEMENT</div><nav class="nav-menu"><a class="nav-link" data-page="Inventory"><span class="nav-icon"><img src="assets/icons/warehouse.svg"></span>Inventory</a><a class="nav-link" data-page="Reports"><span class="nav-icon"><img src="assets/icons/chart-no-axes-combined.svg"></span>Reports</a><a class="nav-link" data-page="Barcode Labels"><span class="nav-icon"><img src="assets/icons/barcode.svg"></span>Barcode Labels</a><a class="nav-link" data-page="Employees"><span class="nav-icon"><img src="assets/icons/user-round.svg"></span>Employees</a></nav><div class="nav-label">PREFERENCES</div><nav class="nav-menu"><a class="nav-link" data-page="Settings"><span class="nav-icon"><img src="assets/icons/settings.svg"></span>Settings</a><a class="nav-link" data-page="Help & Support"><span class="nav-icon"><img src="assets/icons/circle-help.svg"></span>Help & Support</a><a class="nav-link" href="../Backend/admin.html"><span class="nav-icon"><img src="assets/icons/shield-check.svg" alt=""></span>Admin Panel</a></nav><div class="sidebar-bottom"><div class="store-card"><strong id="storeNameSide">My Store</strong><small>POS Workspace</small></div><a class="nav-link" id="logoutButton"><span class="nav-icon"><img src="assets/icons/log-out.svg"></span>Sign Out</a></div></aside><main class="main-content"><header class="topbar"><button class="icon-button mobile-menu" id="menuButton"><img src="assets/icons/menu.svg"></button><div class="topbar-search"><img src="assets/icons/search.svg"><input id="globalSearch" placeholder="Search anything..."></div><div class="topbar-actions"><button class="icon-button" id="themeButton" title="Toggle theme"><img src="assets/icons/moon.svg"></button><button class="icon-button notification" id="notificationButton"><img src="assets/icons/bell.svg"><i></i></button><div class="profile"><div class="avatar">AD</div><div><strong>Admin User</strong><small>Administrator</small></div></div></div></header><div id="pageRoot" class="page-root"></div><footer class="app-footer">POS Master <span>•</span> Frontend demo · Data stays in this browser</footer></main></div><div id="modalRoot"></div><div id="toastRoot"></div><script src="assets/js/app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#101510" />
+    <title>POS Master</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/icons.css" />
+  </head>
+  <body>
+    <div class="app-layout">
+      <div class="sidebar-overlay" id="sidebarOverlay"></div>
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-logo">P</div>
+          <div class="brand-name">POS<span>Master</span><small>RETAIL MANAGEMENT</small></div>
+        </div>
+        <div class="nav-label">MAIN MENU</div>
+        <nav class="nav-menu">
+          <a class="nav-link active" data-page="Dashboard"
+            ><span class="nav-icon"><img src="assets/icons/layout-dashboard.svg" /></span
+            >Dashboard</a
+          ><a class="nav-link" data-page="Sales"
+            ><span class="nav-icon"><img src="assets/icons/shopping-cart.svg" /></span>New Sale</a
+          ><a class="nav-link" data-page="Orders"
+            ><span class="nav-icon"><img src="assets/icons/receipt.svg" /></span>Orders</a
+          ><a class="nav-link" data-page="Products"
+            ><span class="nav-icon"><img src="assets/icons/package.svg" /></span>Products</a
+          ><a class="nav-link" data-page="Customers"
+            ><span class="nav-icon"><img src="assets/icons/users.svg" /></span>Customers</a
+          ><a class="nav-link" data-page="Suppliers"
+            ><span class="nav-icon"><img src="assets/icons/truck.svg" /></span>Suppliers</a
+          >
+        </nav>
+        <div class="nav-label">MANAGEMENT</div>
+        <nav class="nav-menu">
+          <a class="nav-link" data-page="Inventory"
+            ><span class="nav-icon"><img src="assets/icons/warehouse.svg" /></span>Inventory</a
+          ><a class="nav-link" data-page="Reports"
+            ><span class="nav-icon"><img src="assets/icons/chart-no-axes-combined.svg" /></span
+            >Reports</a
+          ><a class="nav-link" data-page="Barcode Labels"
+            ><span class="nav-icon"><img src="assets/icons/barcode.svg" /></span>Barcode Labels</a
+          ><a class="nav-link" data-page="Employees"
+            ><span class="nav-icon"><img src="assets/icons/user-round.svg" /></span>Employees</a
+          >
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="store-card">
+            <strong id="storeNameSide">My Store</strong><small>POS Workspace</small>
+          </div>
+          <a class="nav-link" id="logoutButton"
+            ><span class="nav-icon"><img src="assets/icons/log-out.svg" /></span>Sign Out</a
+          >
+        </div>
+      </aside>
+      <main class="main-content">
+        <header class="topbar">
+          <button
+            class="icon-button mobile-menu"
+            id="menuButton"
+            title="Collapse / expand menu"
+            aria-label="Collapse / expand menu"
+          >
+            <img src="assets/icons/menu.svg" />
+          </button>
+          <div class="topbar-search">
+            <img src="assets/icons/search.svg" /><input
+              id="globalSearch"
+              placeholder="Search anything..."
+            />
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-button notification" id="notificationButton">
+              <img src="assets/icons/bell.svg" /><i></i>
+            </button>
+            <div class="profile">
+              <div class="avatar">AD</div>
+              <div><strong>Admin User</strong><small>Administrator</small></div>
+            </div>
+          </div>
+        </header>
+        <div id="pageRoot" class="page-root"></div>
+        <footer class="app-footer" id="appFooter">
+          POS Master <span>•</span> Frontend demo · Data stays in this browser
+        </footer>
+      </main>
+    </div>
+    <div id="modalRoot"></div>
+    <div id="toastRoot"></div>
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+    <script src="assets/js/app.js"></script>
+  </body>
+</html>
