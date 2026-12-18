@@ -1,0 +1,1 @@
+Original POS Master Phase 1 CSS, JavaScript, SVG icons and local assets retained here. Frontend logic is vanilla JavaScript. No Node build step is required.

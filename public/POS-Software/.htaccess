@@ -1,0 +1,12 @@
+Options -Indexes
+<IfModule mod_authz_core.c>
+    <FilesMatch "\.(html|txt)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+    <FilesMatch "\.(html|txt)$">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+</IfModule>
