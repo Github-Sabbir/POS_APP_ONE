@@ -1,15 +1,25 @@
 <?php
+
 namespace Database\Seeders;
 
+use App\Models\User;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    /** Never create fake business records or a publicly known default admin account.
-     * Create the first administrator through a protected deployment/setup procedure.
+    use WithoutModelEvents;
+
+    /**
+     * Seed the application's database.
      */
     public function run(): void
     {
-        // Intentionally empty. Production business data must be entered by authorized users.
+        // User::factory(10)->create();
+
+        User::factory()->create([
+            'name' => 'Test User',
+            'email' => 'test@example.com',
+        ]);
     }
 }
