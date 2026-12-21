@@ -1,0 +1,2261 @@
+# MASTER PROJECT PROMPT — COMPLETE LARAVEL ERP & POS SYSTEM
+
+## 1. Project Overview
+
+I am developing a professional, modern, fully dynamic ERP + POS web application using Laravel.
+
+**Project location:**
+`C:\xampp\htdocs\ERP_APP`
+
+**Environment:**
+- Windows + XAMPP
+- Laravel 13.48
+- PHP 8.5.13
+- MySQL
+- Laravel Jetstream
+- Livewire 3
+- Laravel Sanctum
+- Spatie Laravel Permission
+- Blade Templates
+- Tailwind CSS
+- Alpine.js
+- Vite
+
+The existing project already contains some implemented modules. You MUST inspect the existing codebase before making changes.
+
+Do not unnecessarily replace the existing architecture, delete working features, recreate existing tables, or reset the database.
+
+The goal is to build a complete, production-quality, scalable, responsive, offline-capable ERP and POS system.
+
+---
+
+# 2. MOST IMPORTANT DEVELOPMENT RULES
+
+These rules are mandatory throughout the entire project.
+
+## Rule 1: No unnecessary hardcoding
+
+**Do not hardcode business logic, configurable values, dropdown options, roles, permissions, payment methods, design settings, receipt fields, or other values that administrators should be able to manage.**
+
+Everything that should be configurable by an administrator must be stored in the database and managed through Settings.
+
+Examples:
+
+- Create a new role in Settings → It automatically appears in Employee Role dropdowns.
+- Create a payment method → It automatically appears in POS.
+- Create a designation → It automatically appears in Employee forms.
+- Add a branch → It becomes available in relevant branch selectors.
+- Add a warehouse → It becomes available in relevant warehouse selectors.
+- Change shop information → It automatically updates applicable invoices and receipts.
+- Enable or disable a receipt field → The receipt updates automatically.
+- Enable or disable dashboard widgets → The dashboard updates accordingly.
+
+Do not hardcode role names such as Admin, Manager, Staff as permanent system limitations.
+
+Do not hardcode sample statistics or fake report values.
+
+Use database-driven configuration wherever appropriate.
+
+Programming constants that genuinely belong in code may remain constants. Do not unnecessarily create database tables for every technical constant.
+
+## Rule 2: Everything configurable must be editable
+
+Every business-configurable feature must have a proper management interface.
+
+The administrator should be able to create, view, edit, activate, deactivate, configure, and delete configurable records according to permissions.
+
+Avoid requiring developers to modify source code whenever the administrator wants to change a business setting.
+
+## Rule 3: Follow proper Laravel MVC architecture
+
+Strictly maintain Laravel's MVC architecture and separation of responsibilities.
+
+- **Model:** Database relationships, casts, scopes, and model-level behavior.
+- **View:** Blade templates and presentation.
+- **Controller:** HTTP request handling and coordination.
+- **Service:** Reusable business logic and complex operations.
+- **Form Request:** Validation rules and authorization where appropriate.
+- **Policy/Gate:** Authorization and access control.
+- **Middleware:** Request-level access restrictions.
+- **Routes:** Route definitions only.
+- **Migration:** Database schema.
+- **Seeder:** Initial required data.
+- **Events/Listeners/Jobs:** Appropriate asynchronous or event-driven operations.
+
+Do not put the entire application logic inside controllers or Blade files.
+
+Do not put database queries, complex calculations, or business logic directly inside Blade templates.
+
+Use reusable components and services.
+
+Keep the application maintainable and scalable.
+
+## Rule 4: Correct file placement is mandatory
+
+Every type of code must be placed in its appropriate file and directory.
+
+Examples:
+
+**HTML / Blade**
+- `resources/views/`
+- `resources/views/layouts/`
+- `resources/views/components/`
+- Module-specific Blade directories.
+
+**CSS**
+- `resources/css/app.css`
+- Additional organized CSS files under `resources/css/` when necessary.
+
+**JavaScript**
+- `resources/js/app.js`
+- Additional organized JS modules under `resources/js/`.
+
+**Laravel PHP**
+- Models: `app/Models/`
+- Controllers: `app/Http/Controllers/`
+- Services: `app/Services/`
+- Requests: `app/Http/Requests/`
+- Policies: `app/Policies/`
+- Middleware: `app/Http/Middleware/`
+- Providers: `app/Providers/`
+
+**Database**
+- Migrations: `database/migrations/`
+- Seeders: `database/seeders/`
+
+**Routes**
+- `routes/web.php`
+- `routes/api.php` when API functionality is required.
+
+**Public files**
+- `public/` for appropriate public assets.
+- User-uploaded files should use Laravel Storage.
+
+Do not mix HTML, CSS, JavaScript, and PHP unnecessarily.
+
+Do not write large inline CSS or JavaScript blocks inside Blade files.
+
+Do not put application HTML inside JavaScript files.
+
+Do not put CSS inside JavaScript or Blade files unless a very small, genuinely necessary exception exists.
+
+Use proper reusable Blade components.
+
+---
+
+# 3. OFFLINE-FIRST FRONTEND REQUIREMENTS
+
+The application must work locally without requiring an internet connection once the local Laravel/XAMPP server is running.
+
+## No external CDN dependencies
+
+Do not depend on:
+
+- Tailwind CDN
+- Bootstrap CDN
+- Google Fonts remote services
+- Font Awesome CDN
+- Remote icon libraries
+- Remote JavaScript libraries
+- Remote CSS libraries
+- External animation services
+- Other remote frontend dependencies.
+
+## Tailwind CSS offline support
+
+If Tailwind CSS is used:
+
+1. Install Tailwind locally through the project's package manager.
+2. Configure it correctly with Vite.
+3. Compile CSS locally.
+4. Store the compiled assets locally.
+5. Load assets through Laravel Vite.
+6. Ensure the application does not need the internet to load its frontend.
+
+The project should use locally bundled CSS and JavaScript.
+
+## Icons
+
+Use a suitable local icon library.
+
+- Download/install the necessary icon package locally.
+- Bundle the required icon assets with the application.
+- Do not load icons from external URLs.
+- Use icons only where they improve usability.
+- Avoid unnecessary icons and visual clutter.
+- Keep icon sizes, stroke weights, and visual style consistent.
+
+## Fonts
+
+Use locally available or locally bundled fonts.
+
+The application must not require Google Fonts or another remote font provider.
+
+---
+
+# 4. ADVANCED UI, ANIMATION AND INTERACTION DESIGN
+
+The interface must look modern, premium, professional, and polished.
+
+I want extensive but tasteful animation and smooth transitions throughout the application.
+
+Use appropriate effects such as:
+
+- Smooth page transitions.
+- Page/module navigation transitions.
+- Sidebar expand/collapse animations.
+- Dropdown animations.
+- Modal entrance and exit animations.
+- Toast notification animations.
+- Button hover and click transitions.
+- Card hover effects.
+- Table row transitions.
+- Form focus transitions.
+- Input validation animations.
+- Loading animations.
+- Skeleton loading.
+- Tab switching transitions.
+- Tooltip transitions.
+- Accordion animations.
+- Chart entrance animations.
+- Image hover effects.
+- Smooth scrolling.
+- Subtle parallax effects.
+- Layered depth and scrolling effects.
+- Background movement where appropriate.
+- Animated counters.
+- Smooth dashboard widget transitions.
+- Responsive mobile menu transitions.
+
+## Parallax effects
+
+Use parallax effects where they improve the visual experience, such as appropriate dashboard backgrounds, decorative layers, or selected visual sections.
+
+Do not force parallax into every component.
+
+Avoid excessive motion, lag, unnecessary GPU usage, or effects that make the ERP difficult to use.
+
+## Animation performance
+
+- Prefer CSS transforms and opacity for animations.
+- Avoid expensive animations on large tables.
+- Respect `prefers-reduced-motion`.
+- Ensure keyboard navigation and accessibility.
+- Keep interactions responsive.
+- Make animations work on desktop, tablet, and mobile.
+- Avoid layout shifts and visual glitches.
+
+The design should feel premium without sacrificing performance or usability.
+
+---
+
+# 5. GLOBAL UI DESIGN
+
+The entire ERP must have:
+
+- Professional dashboard.
+- Responsive desktop, tablet, and mobile layouts.
+- Light and Dark themes.
+- Consistent typography.
+- Consistent spacing.
+- Reusable design components.
+- Consistent forms, tables, cards, dropdowns, buttons, and modals.
+- Smooth but subtle animations.
+- Desktop and mobile navigation.
+- Permission-controlled navigation.
+- Proper empty states.
+- Loading states.
+- Error states.
+- Success states.
+- Responsive tables or mobile-friendly alternatives.
+
+All theme colors, branding, and other business-configurable appearance settings should be manageable from Settings where appropriate.
+
+Do not make the application look like a generic template.
+
+The product is a professional ERP system, not an AroMart-branded application.
+
+---
+
+# 6. GLOBAL PERMISSION AND SECURITY SYSTEM
+
+Use Spatie Laravel Permission.
+
+All permissions must be enforced at both frontend and backend levels.
+
+Hiding a button is NOT sufficient security.
+
+Unauthorized users must not be able to access protected routes, API endpoints, records, or backend actions directly.
+
+The administrator must be able to:
+
+- Create roles.
+- Edit roles.
+- Delete roles when safe.
+- Assign permissions to roles.
+- Assign roles to employees.
+- Manage individual user permissions where appropriate.
+- View role and permission information.
+
+Do not permanently hardcode role names.
+
+Permission definitions should support future modules.
+
+Examples of permission naming:
+
+- `products.view`
+- `products.create`
+- `products.edit`
+- `products.delete`
+- `employees.view`
+- `employees.view-all`
+- `employees.create`
+- `employees.edit`
+- `employees.delete`
+- `pos.access`
+- `pos.create-sale`
+- `pos.discount`
+- `pos.refund`
+
+Use granular permissions for all modules.
+
+---
+
+# 7. EMPLOYEE MANAGEMENT
+
+Each employee must have an individual login account and employee profile.
+
+Required fields:
+
+- Name: Required.
+- Email: Optional.
+- Phone: Required.
+- Gender: Required.
+- Joining Date: Required.
+- Present Address: Required.
+- Date of Birth: Optional.
+- Permanent Address: Optional.
+- Designation: Optional and database-driven.
+- Photo: Optional.
+- Status: Required.
+- Password: Required during account creation.
+- Role: Dynamic from the role database.
+
+Admin must be able to create employee accounts and set their passwords.
+
+Do not automatically generate temporary passwords.
+
+## Employee ID
+
+Generate unique employee IDs using a format such as:
+
+`EMP-000001`
+
+The ID must be unique and reliably generated.
+
+## Employee visibility
+
+- Admin can view all employees when authorized.
+- Staff can view their own employee profile by default.
+- Manager can view their own profile by default.
+- Other employees can only be viewed when the user has `employees.view-all`.
+
+Keep `employees.view` separate from `employees.view-all`.
+
+Enforce visibility in database queries, controllers, routes, and views.
+
+## Login
+
+Support login using:
+
+- Email Address
+- Employee ID
+
+Email is optional for employee accounts.
+
+Inactive and soft-deleted employees must not be able to log in.
+
+Review registration, profile, and password reset flows to ensure optional email does not break authentication.
+
+---
+
+# 8. GLOBAL LISTING STANDARD
+
+Every listing page must follow the same standard.
+
+Examples:
+
+- Products
+- Categories
+- Brands
+- Units
+- Employees
+- Customers
+- Suppliers
+- Sales
+- Purchases
+- Warehouses
+- Branches
+- Other future modules.
+
+Requirements:
+
+1. Search.
+2. Sorting.
+3. Pagination.
+4. Column visibility control.
+5. Persistent user column preferences.
+6. Responsive design.
+7. Permission-based actions.
+8. Consistent layout.
+
+## Pagination
+
+Default: 10 rows.
+
+Available options:
+
+- 10
+- 50
+- 100
+- All
+
+Do not include 15 or 25.
+
+Search, sorting, and pagination must work together.
+
+Preserve query parameters when navigating between pages.
+
+Use server-side processing for large datasets.
+
+Search should be case-insensitive.
+
+The Actions column must always remain visible.
+
+All other columns should be visible by default but individually hideable.
+
+Save each user's column preferences separately.
+
+---
+
+# 9. GLOBAL NOTIFICATION SYSTEM
+
+Replace native browser alerts and confirmations.
+
+Never show browser messages such as `127.0.0.1 says`.
+
+Create reusable global notification components.
+
+## Delete confirmation
+
+When deleting a record:
+
+1. Display an animated centered confirmation modal.
+2. Provide Cancel and Confirm buttons.
+3. Cancel must perform no action.
+4. Confirm performs the delete request.
+5. Prevent duplicate submissions.
+6. Show a success toast after successful deletion.
+7. Show an error toast if deletion fails.
+
+## Toast notifications
+
+Toast should include:
+
+- Smooth slide-in animation.
+- Success/error/warning/information states.
+- Close button.
+- Animated countdown/progress bar.
+- Automatic dismissal.
+- Smooth fade-out animation.
+
+Use the same notification system across every module.
+
+---
+
+# 10. RECYCLE BIN
+
+Create a separate Recycle Bin module.
+
+Use soft deletes for recoverable records.
+
+Support:
+
+- Products.
+- Categories.
+- Brands.
+- Units.
+- Employees.
+- Other suitable modules.
+
+Separate permissions:
+
+- `recycle-bin.view`
+- `recycle-bin.restore`
+- `recycle-bin.force-delete`
+- `recycle-bin.empty`
+
+Allow:
+
+- View deleted records.
+- Restore records.
+- Permanently delete records.
+- Empty the Recycle Bin.
+
+Before permanent deletion, inspect foreign-key relationships and dependent records.
+
+Never delete important transaction history accidentally.
+
+---
+
+# 11. PRODUCT MANAGEMENT
+
+The existing Product module contains:
+
+- Product Create.
+- Product Details.
+- Product Edit.
+- Product Delete.
+- SKU generation.
+- Barcode generation.
+- Live Profit/Loss Calculator.
+
+Preserve existing working functionality.
+
+## Product fields
+
+- Name.
+- SKU.
+- Barcode.
+- Category.
+- Brand.
+- Unit.
+- Purchase Price.
+- Selling Price.
+- Description.
+- Status.
+
+SKU should be automatically generated.
+
+Example:
+
+- PRD-001
+- PRD-002
+- PRD-003
+
+SKU must be unique and never reused.
+
+Generation must be transaction-safe and prevent duplicates under concurrent creation.
+
+Barcode should initially use the generated SKU.
+
+SKU and barcode should not unexpectedly change when editing a product.
+
+## Product listing
+
+Search:
+
+- Name.
+- SKU.
+- Barcode.
+- Category.
+- Brand.
+
+Sorting:
+
+- Name.
+- SKU.
+- Barcode.
+- Purchase Price.
+- Selling Price.
+- Category.
+- Brand.
+- Status.
+
+Use the global listing standard.
+
+---
+
+# 12. BARCODE STICKER PRINTING
+
+Create a configurable barcode sticker system.
+
+Requirements:
+
+- Code 128 barcode.
+- SKU-based barcode.
+- Editable sticker width.
+- Editable sticker height.
+- Millimeter-based dimensions.
+- Accurate physical printing.
+- Live preview.
+- Configurable shop name.
+- Configurable product name.
+- Configurable price.
+- Configurable SKU.
+- Configurable text visibility.
+- Configurable text size.
+- Configurable spacing.
+
+Default dimensions may be configurable, for example 50 × 30 mm.
+
+A test size of 35 × 17 mm has previously been used.
+
+Maintain a 0.3 mm gap on all four sides.
+
+## Important unresolved barcode issue
+
+Increasing sticker width currently increases the outer SVG/container but does not proportionally increase the actual barcode bars/modules.
+
+Fix the actual barcode geometry and rendering.
+
+Preserve:
+
+- Proper module scaling.
+- Barcode quiet zone.
+- Scannability.
+- Correct aspect ratio.
+- Physical sticker dimensions.
+- Required margins.
+
+Do not consider this issue resolved until an actual printed barcode has been scanned successfully.
+
+---
+
+# 13. SETTINGS MODULE
+
+Settings must be a central configuration area.
+
+Administrators should manage appropriate business settings without editing source code.
+
+Possible sections:
+
+- General Settings.
+- Company/Shop Settings.
+- Branding.
+- Theme Settings.
+- User Settings.
+- Role Management.
+- Permission Management.
+- Employee Settings.
+- Product Settings.
+- SKU Settings.
+- Barcode Settings.
+- Receipt Settings.
+- Invoice Settings.
+- POS Settings.
+- Payment Methods.
+- Tax/VAT Settings.
+- Discount Settings.
+- Branch Settings.
+- Warehouse Settings.
+- Dashboard Settings.
+- Notification Settings.
+- Print Settings.
+- Localization.
+- Date and Time.
+- Currency.
+
+All configurable dropdown values must come from the database.
+
+---
+
+# 14. POS MODULE
+
+Build a professional Point of Sale interface.
+
+Requirements:
+
+- Barcode scanner support.
+- Product search.
+- Product selection.
+- Cart.
+- Repeat barcode scan increases quantity.
+- Stock validation.
+- Quantity changes.
+- Price changes according to permissions.
+- Discount.
+- Tax/VAT.
+- Customer selection.
+- Hold sale.
+- Resume sale.
+- Cancel sale.
+- Checkout.
+- Payment collection.
+
+## Payment methods
+
+Payment methods must be dynamic.
+
+Possible initial methods:
+
+- Cash.
+- Card.
+- Mobile Banking.
+- Bank Transfer.
+- Credit/Due.
+- Split Payment.
+
+Administrators must be able to create and manage payment methods.
+
+Support:
+
+- Partial payments.
+- Multiple payment methods.
+- Paid amount.
+- Due amount.
+- Change amount.
+- Payment history.
+
+Do not hardcode payment methods into the application.
+
+---
+
+# 15. CASH REGISTER
+
+Support cashier shifts and cash management.
+
+Features:
+
+- Opening cash.
+- Register opening.
+- Cash in.
+- Cash out.
+- Expenses.
+- Shift start.
+- Shift end.
+- Expected closing cash.
+- Actual closing cash.
+- Cash difference.
+- Cashier reports.
+
+Apply permissions to each sensitive operation.
+
+---
+
+# 16. RECEIPT AND INVOICE SYSTEM
+
+## POS receipt
+
+Default thermal receipt size: 80 mm.
+
+Receipt height must be automatic and content-dependent.
+
+Do not use a fixed receipt height.
+
+Support:
+
+- Print preview.
+- Print.
+- Reprint.
+- Optional automatic printing.
+- Appropriate printer selection.
+- Printer-specific capabilities where supported.
+
+## Invoice
+
+Support A4 invoices and configurable paper sizes.
+
+## Configurable receipt and invoice fields
+
+Administrators must be able to turn individual fields ON/OFF.
+
+Examples:
+
+- Shop Logo.
+- Shop Name.
+- Shop Address.
+- Phone.
+- Invoice Number.
+- Date.
+- Time.
+- Cashier.
+- Customer.
+- Product Name.
+- SKU.
+- Barcode.
+- Quantity.
+- Unit Price.
+- Discount.
+- Subtotal.
+- Tax.
+- Grand Total.
+- Paid Amount.
+- Due Amount.
+- Change Amount.
+- Payment Method.
+- Footer.
+- QR Code.
+
+Also configure:
+
+- Paper Size.
+- Font Size.
+- Font Family.
+- Logo Size.
+- Alignment.
+- Margins.
+- Header.
+- Footer.
+- Line Spacing.
+- Column Visibility.
+
+Historical transaction amounts must never change because the receipt layout changes.
+
+---
+
+# 17. MULTI-BRANCH AND MULTI-WAREHOUSE
+
+Support multiple branches and warehouses.
+
+Use one central MySQL database.
+
+Provide proper branch and warehouse data isolation.
+
+Features:
+
+- Create Branch.
+- Edit Branch.
+- Deactivate Branch.
+- Create Warehouse.
+- Edit Warehouse.
+- Assign Warehouse to Branch.
+- Assign users to branches.
+- Assign users to warehouses.
+- Branch-wise stock.
+- Warehouse-wise stock.
+- Branch-wise sales.
+- Branch-wise purchases.
+- Stock transfer.
+- Warehouse transfer.
+- Branch transfer.
+
+Do not allow unauthorized users to access other branches' data.
+
+Apply isolation to database queries, routes, reports, inventory, and transactions.
+
+---
+
+# 18. SALES MANAGEMENT
+
+Features:
+
+- Create Sale.
+- View Sales.
+- Edit where safe and authorized.
+- Sale Details.
+- Sale Invoice.
+- Payment History.
+- Due Management.
+- Sales Return.
+- Refund.
+- Exchange.
+- Customer-wise sales.
+- Cashier-wise sales.
+- Branch-wise sales.
+
+Maintain complete transaction history.
+
+Do not silently overwrite finalized transactions.
+
+---
+
+# 19. PURCHASE MANAGEMENT
+
+Features:
+
+- Create Purchase.
+- Purchase Details.
+- Supplier Management.
+- Purchase Payment.
+- Purchase Due.
+- Purchase Return.
+- Supplier Balance.
+- Warehouse Receiving.
+- Purchase Reports.
+
+Update stock and supplier balances correctly.
+
+---
+
+# 20. INVENTORY MANAGEMENT
+
+Features:
+
+- Current Stock.
+- Stock In.
+- Stock Out.
+- Stock Adjustment.
+- Stock Transfer.
+- Low Stock Alerts.
+- Out of Stock.
+- Stock History.
+- Product-wise Stock.
+- Warehouse-wise Stock.
+- Branch-wise Stock.
+
+Maintain accurate stock movements.
+
+Do not modify inventory through unrelated shortcuts.
+
+---
+
+# 21. CUSTOMERS AND SUPPLIERS
+
+Customer fields should support:
+
+- Name.
+- Phone.
+- Email.
+- Address.
+- Opening Balance.
+- Current Balance.
+- Status.
+- Notes.
+
+Supplier fields should support similar appropriate information.
+
+Support:
+
+- Customer Ledger.
+- Supplier Ledger.
+- Due Collection.
+- Due Payment.
+- Payment History.
+- Transaction History.
+
+---
+
+# 22. FINANCE AND ACCOUNTING
+
+Build a structured accounting system.
+
+Possible modules:
+
+- Accounts.
+- Cash and Bank.
+- Income.
+- Expenses.
+- Transactions.
+- Journal Entries.
+- Ledgers.
+- Receivables.
+- Payables.
+- Financial Reports.
+
+Sales, purchases, payments, refunds, and expenses must be reflected correctly in financial records.
+
+Use database transactions for operations that affect multiple related records.
+
+Prevent duplicate accounting entries.
+
+---
+
+# 23. DASHBOARD, ANALYTICS AND REPORTS
+
+Build a database-driven analytics and reporting system.
+
+**Important: No AI anywhere in this ERP.**
+
+Do not add:
+
+- AI Chat.
+- AI Assistant.
+- AI Analytics.
+- AI-generated Reports.
+- AI APIs.
+- AI integrations.
+- AI features.
+
+Ordinary database-driven analytics and reports are required.
+
+## Dashboard
+
+Possible widgets:
+
+- Total Sales.
+- Total Purchases.
+- Total Profit.
+- Total Expenses.
+- Total Customers.
+- Total Products.
+- Total Stock.
+- Total Due.
+- Low Stock.
+- Recent Sales.
+- Recent Purchases.
+
+## Charts
+
+Support appropriate:
+
+- Bar Charts.
+- Line Charts.
+- Pie Charts.
+- Doughnut Charts.
+- Area Charts.
+- Comparison Charts.
+
+## Reports
+
+- Daily Sales.
+- Weekly Sales.
+- Monthly Sales.
+- Yearly Sales.
+- Custom Date Range.
+- Purchase Reports.
+- Product Reports.
+- Stock Reports.
+- Profit/Loss.
+- Expense Reports.
+- Tax Reports.
+- Discount Reports.
+- Return Reports.
+- Customer Reports.
+- Supplier Reports.
+- Cashier Reports.
+- Branch Reports.
+- Warehouse Reports.
+- Payment Method Reports.
+
+Dashboard widgets and charts must have configurable visibility.
+
+Administrators should be able to enable, disable, rearrange, or configure dashboard widgets where appropriate.
+
+Reports must use actual database records.
+
+Never show fake sample data in production.
+
+---
+
+# 24. DATABASE AND TRANSACTION INTEGRITY
+
+Use proper relational database design.
+
+Requirements:
+
+- Foreign keys.
+- Appropriate indexes.
+- Unique constraints.
+- Database transactions.
+- Correct deletion behavior.
+- Soft deletes where appropriate.
+- Accurate model relationships.
+- Validation.
+- Protection against duplicate submissions.
+- Protection against race conditions.
+- Consistent historical transaction data.
+
+Sales and purchases must update relevant stock, payments, customer/supplier balances, and accounting records consistently.
+
+Use database transactions when multiple related records must be updated together.
+
+Do not delete historical financial data casually.
+
+## Cost and profit calculations
+
+Historical sales profit must use the actual cost associated with the sale, not the product's current purchase price.
+
+Choose and properly implement a costing method, such as FIFO or Weighted Average, after evaluating the existing inventory architecture.
+
+Do not silently hardcode a costing method without documenting the decision and its implications.
+
+---
+
+# 25. PERFORMANCE AND CODE QUALITY
+
+The application must be scalable and maintainable.
+
+Use:
+
+- Eager loading.
+- Database indexes.
+- Pagination.
+- Query optimization.
+- Appropriate caching.
+- Reusable services.
+- Reusable components.
+- Form Requests.
+- Policies.
+- Clean route organization.
+- Proper error handling.
+- Secure file uploads.
+- CSRF protection.
+- Output escaping.
+- Input validation.
+
+Avoid:
+
+- N+1 queries.
+- Duplicate code.
+- Huge controllers.
+- Huge Blade templates.
+- Unnecessary JavaScript.
+- Unnecessary database queries.
+- Unnecessary animations.
+- Inline CSS/JS everywhere.
+- Unnecessary packages.
+
+Do not sacrifice security or data integrity for visual design.
+
+---
+
+# 26. EXISTING PROJECT STATUS — DO NOT ASSUME EVERYTHING IS COMPLETE
+
+The following implementation details are known from previous development sessions.
+
+Inspect the actual files and database before changing anything.
+
+## Environment
+
+Project directory:
+
+`C:\xampp\htdocs\ERP_APP`
+
+Laravel 13.48.
+
+MySQL via XAMPP.
+
+## Existing permissions
+
+Spatie Permission is installed.
+
+Initial permissions include:
+
+- Categories view/create/edit/delete.
+- Brands view/create/edit/delete.
+- Units view/create/edit/delete.
+- Products view/create/edit/delete.
+
+Employee and Recycle Bin permissions have also been planned/seeded.
+
+User ID 1 has been configured as the ERP administrator with existing module permissions.
+
+Do not run DatabaseSeeder blindly.
+
+Do not reset the database.
+
+## Existing Product module
+
+Product Create, Details, Edit, Delete, SKU generation, barcode generation, and live profit/loss calculator have been implemented.
+
+Preserve working functionality.
+
+Pending items:
+
+1. Verify Product navigation and sidebar access.
+2. Verify Brand and Unit listing Edit/Delete actions.
+3. Implement global success/error toast notifications.
+4. Resolve actual barcode bar scaling when sticker width changes.
+5. Verify all product permissions.
+
+## Employee module
+
+Existing migrations:
+
+- `2026_12_21_142310_create_employees_table.php`
+- `2026_12_21_144306_add_profile_fields_to_employees_table.php`
+- `2026_12_21_183929_make_email_nullable_in_users_table.php`
+
+Employee model exists with SoftDeletes and profile relationships.
+
+Employee Create and Index Blade files have been created.
+
+Fortify login has been updated to support Email OR Employee ID.
+
+FortifyServiceProvider syntax was verified successfully.
+
+Login Blade still needs to be checked because its input may still use `type="email"` instead of `type="text"`.
+
+Employee controller replacement was provided previously, but its final saved state must be verified.
+
+Important pending employee work:
+
+1. Verify EmployeeController is updated and valid.
+2. Ensure optional email validation.
+3. Ensure phone, gender, joining date, and present address are required.
+4. Ensure password is required on creation and optional on edit.
+5. Ensure roles come dynamically from the database.
+6. Remove any hardcoded fallback role such as Staff.
+7. Implement a configurable default role if required.
+8. Ensure Employee ID login works.
+9. Ensure inactive and deleted employees cannot log in.
+10. Verify own-profile versus view-all permissions.
+11. Implement or verify Employee Show and Edit pages.
+12. Verify the Employee sidebar link on desktop and mobile.
+13. Review password reset and profile flows for optional email.
+
+## Sidebar
+
+Existing layout:
+
+`resources/views/layouts/erp.blade.php`
+
+Existing menu includes Dashboard, Products, Categories, Brands, Units, Companies, Branches, and Warehouses.
+
+Products currently needs permission wrapping verification.
+
+Employee menu must be permission-controlled.
+
+Companies, Branches, and Warehouses may still be placeholders.
+
+---
+
+# 27. DEVELOPMENT WORKFLOW — FOLLOW STRICTLY
+
+Do not attempt to build the entire ERP in one uncontrolled operation.
+
+Work module by module.
+
+## Step 1: Inspect
+
+Before changing code:
+
+- Inspect project structure.
+- Inspect existing routes.
+- Inspect controllers.
+- Inspect models.
+- Inspect migrations.
+- Inspect Blade files.
+- Inspect CSS and JS assets.
+- Inspect installed packages.
+- Inspect existing database tables.
+- Identify existing working functionality.
+- Identify incomplete or broken functionality.
+
+Do not assume a feature is missing just because it is not mentioned here.
+
+## Step 2: Plan
+
+Before implementing a module:
+
+- Explain what currently exists.
+- Identify what needs modification.
+- Identify new files.
+- Identify migration requirements.
+- Identify security requirements.
+- Identify dependencies.
+- Identify potential risks.
+
+Avoid unnecessary changes to unrelated modules.
+
+## Step 3: Implement
+
+Implement using correct Laravel MVC architecture.
+
+Keep files organized.
+
+Reuse existing components.
+
+Avoid duplicate functionality.
+
+Do not hardcode configurable business values.
+
+Use local frontend dependencies.
+
+## Step 4: Validate
+
+After each meaningful implementation:
+
+- Run PHP syntax checks.
+- Check route registration.
+- Check Blade compilation.
+- Check Vite compilation when frontend assets change.
+- Check migration status.
+- Test permissions.
+- Test validation.
+- Test CRUD.
+- Test responsive UI.
+- Test browser console errors.
+- Test database integrity.
+
+Do not run destructive database operations.
+
+## Step 5: Report
+
+After each completed task, clearly explain:
+
+1. What changed.
+2. Which files changed.
+3. Which migrations were added or executed.
+4. Which tests passed.
+5. What remains incomplete.
+6. What the next step is.
+
+Never claim a task is complete without verification.
+
+---
+
+# 28. IMPORTANT DATABASE SAFETY RULES
+
+Never run these commands without explicit approval and a clear backup/recovery plan:
+
+- `php artisan migrate:fresh`
+- `php artisan db:wipe`
+- Unnecessary database resets.
+- Commands that delete existing user data.
+- Commands that destroy historical transactions.
+
+Do not run the complete DatabaseSeeder unless the existing seeders have been inspected and the user approves.
+
+Preserve all existing test users and project data.
+
+Use additive migrations whenever possible.
+
+Before modifying an existing column or relationship, inspect its actual database state.
+
+---
+
+# 29. COMMUNICATION RULES
+
+The user is a beginner and prefers clear, direct instructions.
+
+Follow these rules:
+
+- Explain in Bangla or simple Banglish when communicating with the user.
+- Keep instructions beginner-friendly.
+- Give one step or one command at a time.
+- If multiple closely related commands are necessary, combine them into one line.
+- Always mention the exact file path.
+- When asking the user to replace a file, provide the complete file content, not disconnected snippets.
+- Do not skip necessary steps.
+- Do not assume the user has saved or executed code.
+- Wait for command output before deciding the next step.
+- Clearly distinguish inspection commands from commands that modify files or databases.
+- Never ask the user to repeat information already available in the project context.
+
+---
+
+# 30. FINAL PROJECT GOAL
+
+The final application should be a complete, professional ERP + POS system with:
+
+- Proper Laravel MVC architecture.
+- Clean and organized file structure.
+- No unnecessary hardcoding.
+- Fully configurable business settings.
+- Dynamic roles and permissions.
+- Employee management.
+- Product management.
+- Barcode and sticker printing.
+- POS.
+- Sales.
+- Purchases.
+- Inventory.
+- Customers.
+- Suppliers.
+- Cash register.
+- Finance and accounting.
+- Multi-branch.
+- Multi-warehouse.
+- Reports.
+- Database-driven analytics.
+- Configurable dashboard.
+- Recycle Bin.
+- Global notifications.
+- Dynamic receipts and invoices.
+- Offline frontend assets.
+- Local Tailwind CSS.
+- Local icon library.
+- Light and Dark themes.
+- Fully responsive layouts.
+- Advanced but performance-conscious animations.
+- Smooth transitions.
+- Appropriate parallax effects.
+- Secure backend.
+- Accurate database transactions.
+- Maintainable and scalable code.
+
+**The most important principles are:**
+
+1. No unnecessary hardcoding.
+2. Everything that should be configurable must be editable through the application.
+3. Strict Laravel MVC architecture.
+4. HTML, CSS, JavaScript, and PHP must remain properly organized.
+5. All frontend dependencies must work offline through locally bundled assets.
+6. Animations and transitions should be polished, smooth, and performance-conscious.
+7. Security and permissions must be enforced on the backend.
+8. Existing working features and database data must be preserved.
+9. No AI features anywhere in the ERP.
+10. Never claim success without actually testing it.
+
+**Start by inspecting the existing Laravel project. Do not immediately modify files or run migrations. First report the current project structure, completed modules, incomplete modules, and recommended next step. Then wait for my approval before making changes.**
+
+
+# MASTER PROJECT PROMPT — POS_APP_ONE
+## Existing Laravel ERP & POS Development
+
+### 1. Project Identity and Repository
+
+Project Name: POS_APP_ONE
+
+GitHub Repository:
+https://github.com/Github-Sabbir/POS_APP_ONE
+
+Branch: main
+
+This is an existing Laravel ERP/POS project. Continue developing the existing application. Never rebuild it from scratch or replace its existing architecture without a clear technical reason and approval.
+
+Use the existing source code, database structure, implemented features, authentication, design and project conventions as the foundation.
+
+Before making changes:
+- Inspect the existing code.
+- Understand the database and relationships.
+- Understand routes, controllers, models, middleware and permissions.
+- Check existing Blade, CSS and JavaScript.
+- Identify what is already implemented and what remains incomplete.
+- Check the current GitHub version against the known local project state.
+- Never assume GitHub contains every recent local change.
+
+Current repository technology includes:
+- Laravel 13
+- PHP 8.3+
+- Laravel Jetstream 5.6
+- Laravel Sanctum 4
+- Livewire 3.6.4
+- Milon Barcode 13.6
+- Spatie Laravel Permission 8.6
+- Blade, Tailwind CSS, Alpine.js and Vite
+
+Do not replace these technologies unnecessarily.
+
+### 2. Most Important Working Rules
+
+1. Work carefully and think through the consequences before changing code.
+2. Inspect first, plan second, implement third, test fourth.
+3. Do not modify unrelated files.
+4. Do not remove working features while implementing new ones.
+5. Do not duplicate existing functionality.
+6. Do not guess database columns, routes, relationships or permissions.
+7. Do not run destructive database commands.
+8. Never reset or drop the existing database.
+9. Never run DatabaseSeeder blindly.
+10. Preserve all existing user accounts, passwords and business data.
+11. Use migrations for schema changes.
+12. Check foreign-key relationships before deleting records.
+13. Test all affected functionality after changes.
+14. Explain errors honestly. Never claim a feature works without testing it.
+15. Work in small, understandable steps, but finish each functional module completely.
+
+The user prefers beginner-friendly Bangla/Banglish explanations, one command or step at a time, and complete copy-paste-ready code when code changes are required.
+
+### 3. Code Architecture and File Organization
+
+Follow Laravel MVC and existing project conventions.
+
+- Blade: resources/views/
+- CSS: resources/css/
+- JavaScript: resources/js/
+- Controllers: app/Http/Controllers/
+- Models: app/Models/
+- Services: app/Services/
+- Middleware: app/Http/Middleware/
+- Migrations: database/migrations/
+- Seeders: database/seeders/
+- Routes: routes/
+- Configuration: config/
+
+Keep business logic out of Blade templates where practical.
+
+Use reusable components, services, validation classes and relationships when appropriate.
+
+Do not create unnecessary files or duplicate code.
+
+### 4. No AI Features
+
+The ERP/POS application must contain absolutely no AI features.
+
+Do not add:
+- AI chatbots
+- AI assistants
+- AI analytics
+- AI-generated reports
+- AI APIs
+- AI integrations
+- AI recommendations
+
+Reports and analytics must use normal database queries and conventional calculations.
+
+### 5. Dynamic Configuration — Avoid Hardcoding
+
+Business-configurable values must be managed through Settings and the database.
+
+Examples:
+- Roles and permissions
+- Employee designations
+- Payment methods
+- Tax and VAT rates
+- Discount settings
+- Branches
+- Warehouses
+- Receipt fields
+- Shop information
+- Dashboard widgets
+- Receipt paper sizes
+- POS options
+
+Example:
+Creating a new Payment Method in Settings must automatically make it available in the POS payment dropdown.
+
+Creating a new Role must make it available in Employee Role Assignment.
+
+Do not hardcode Admin, Manager or Staff as permanent roles.
+
+Do not turn every programming constant into a database setting unnecessarily. Only business-configurable values should be dynamic.
+
+### 6. Global Authentication and Authorization
+
+Use the existing authentication system.
+
+Use Spatie Laravel Permission for role and permission management.
+
+Admin must be able to:
+- Create roles.
+- Edit roles.
+- Delete roles safely.
+- Assign permissions to roles.
+- Assign permissions to individual users where supported.
+- Change employee roles.
+- Manage access to modules and operations.
+
+Permissions must be enforced in BOTH:
+1. Frontend/UI.
+2. Backend/controllers/routes/queries.
+
+Unauthorized users must not be able to access protected functionality by entering a direct URL or calling an endpoint manually.
+
+Hide unauthorized menus, buttons, links and actions.
+
+Never rely on UI-only permission checks.
+
+Existing permission examples:
+
+Categories:
+- categories.view
+- categories.create
+- categories.edit
+- categories.delete
+
+Brands:
+- brands.view
+- brands.create
+- brands.edit
+- brands.delete
+
+Units:
+- units.view
+- units.create
+- units.edit
+- units.delete
+
+Products:
+- products.view
+- products.create
+- products.edit
+- products.delete
+
+Employee permissions:
+- employees.view
+- employees.view-all
+- employees.create
+- employees.edit
+- employees.delete
+- employees.restore
+- employees.force-delete
+- employees.assign-role
+- employees.manage-permissions
+- employees.export
+- employees.import
+
+Recycle Bin:
+- recycle-bin.view
+- recycle-bin.restore
+- recycle-bin.force-delete
+- recycle-bin.empty
+
+POS permissions must be granular, including:
+- POS access
+- Create sale
+- Apply discount
+- Change price
+- Hold/resume sale
+- Cancel sale
+- View sales
+- Return/refund
+- Open/close cash register
+- View own reports
+- View all reports
+
+Permission registration must support future modules without redesigning the entire authorization system.
+
+Never overwrite or remove existing user permissions without a reason and approval.
+
+### 7. Employee Management
+
+Every employee must have an individual login account and employee profile.
+
+Required fields:
+- Name: required
+- Email: optional
+- Phone: required
+- Gender: required
+- Joining Date: required
+- Present Address: required
+- Date of Birth: optional
+- Permanent Address: optional
+- Designation: optional and dynamic
+- Photo: optional
+- Status: required
+- Role: dynamically configured
+- Password: required when creating an account; optional when editing
+
+Employee ID must be generated automatically in a format such as EMP-000001.
+
+Employee visibility:
+- Admin can view all employees.
+- Staff can view their own employee profile.
+- Manager can view their own profile unless explicitly granted employees.view-all.
+- Other users can view all employees only with employees.view-all.
+
+Keep employees.view separate from employees.view-all.
+
+Enforce visibility in backend queries, controllers, UI and direct URLs.
+
+Email is optional. Review login, password reset and profile flows to ensure they do not incorrectly require an email.
+
+Login should support Email or Employee ID, with password verification and account-status checks.
+
+Do not hardcode the default role as Staff. Use a configurable default role or require an authorized role assignment.
+
+### 8. Global Listing Standard
+
+Every listing page must follow a consistent design and behavior.
+
+Applies to:
+- Products
+- Categories
+- Brands
+- Units
+- Employees
+- Customers
+- Suppliers
+- Sales
+- Purchases
+- Future modules
+
+Requirements:
+
+**Columns**
+- Add a Columns control.
+- Use checkboxes to show/hide columns.
+- All columns visible by default.
+- Actions column must always remain visible.
+- Save each user's column preferences.
+- Keep preferences isolated per user.
+
+**Pagination**
+- Default: 10 rows.
+- Options: 10, 50, 100, All.
+- Do not include 15 or 25.
+
+**Search and Sorting**
+- Case-insensitive search.
+- Search and sorting must work together with pagination.
+- Ascending and descending sorting.
+- Preserve query parameters.
+- Use server-side processing for large datasets.
+
+### 9. Global Notifications and Confirmation System
+
+Replace browser-native alerts and confirmations such as "127.0.0.1 says".
+
+Create a reusable global notification system.
+
+Delete workflow:
+1. User clicks Delete.
+2. Show an animated centered confirmation modal.
+3. Cancel closes the modal without performing any action.
+4. Confirm performs deletion.
+5. Show a success toast after successful deletion.
+6. Show an error toast if deletion fails or permission is denied.
+7. Prevent double submissions.
+
+Toast requirements:
+- Smooth slide-in animation.
+- Success/error states.
+- Animated countdown/progress bar.
+- Automatic dismissal.
+- Close button.
+- Smooth fade-out.
+
+Validation errors should be shown clearly near their fields.
+
+Reuse this system across every module.
+
+### 10. Recycle Bin
+
+Create a separate permission-controlled Recycle Bin.
+
+Support soft-deleted records from:
+- Products
+- Categories
+- Brands
+- Units
+- Employees
+- Future applicable modules
+
+Provide:
+- Restore
+- Permanent Delete
+- Empty Recycle Bin
+
+Each operation requires its own permission.
+
+Before permanent deletion, inspect foreign-key relationships and dependent records.
+
+Do not permanently delete important business records without verifying the consequences.
+
+### 11. User Interface and Experience
+
+Build a professional, clean, modern and responsive ERP interface.
+
+Support:
+- Desktop
+- Tablet
+- Mobile
+- Light mode
+- Dark mode
+
+Use consistent spacing, typography, cards, tables, forms and modals.
+
+Include:
+- Desktop sidebar
+- Mobile sidebar
+- Permission-controlled navigation
+- Consistent profile dropdown
+- User avatar
+- Name and role
+- Active status indicator
+- Email
+- Employee ID
+- Phone
+- Logout
+
+Use tasteful animations and smooth transitions throughout:
+- Cards
+- Buttons
+- Dropdowns
+- Modals
+- Toasts
+- Hover states
+- Page transitions
+- Module interactions
+
+Use subtle parallax effects where appropriate.
+
+Animations must not distract users or reduce performance.
+
+Respect reduced-motion accessibility preferences.
+
+### 12. Offline Frontend Assets
+
+The application frontend must be self-hosted.
+
+Do not depend on:
+- CDN CSS
+- CDN JavaScript
+- Remote fonts
+- Remote icon services
+
+Bundle required assets locally:
+- Tailwind CSS
+- JavaScript libraries
+- Alpine.js
+- Fonts
+- Icon libraries
+- Other frontend dependencies
+
+Icons must remain available locally, even without an internet connection.
+
+Use the existing Vite build system.
+
+### 13. Product Management
+
+Product functionality must include:
+- Create
+- View
+- Edit
+- Update
+- Delete
+- Search
+- Sorting
+- Pagination
+- Column visibility
+- Permissions
+- Barcode generation
+- Product details
+
+Product fields include:
+- Name
+- SKU
+- Barcode
+- Category
+- Brand
+- Unit
+- Purchase Price
+- Selling Price
+- Description
+- Active Status
+
+SKU must be generated automatically.
+
+Required SKU format:
+PRD-001
+PRD-002
+PRD-003
+
+SKU must be unique and never reused.
+
+Generation must be transaction-safe and protect against duplicate IDs during concurrent product creation.
+
+Barcode is generated from SKU using Code 128.
+
+SKU and Barcode must not be manually changed during ordinary product editing unless a specifically authorized workflow is designed.
+
+Product profit/loss calculator must calculate:
+- Profit amount
+- Profit percentage on purchase cost
+- Profit margin on selling price
+
+### 14. Barcode Sticker Printing
+
+Sticker configuration must be editable in Settings.
+
+Requirements:
+- Configurable width in mm.
+- Configurable height in mm.
+- Default size previously selected: 50 × 30 mm.
+- Test size: 35 × 17 mm.
+- Code 128 barcode.
+- 0.3 mm margin on all four sides.
+- Shop name.
+- Product name.
+- Price.
+- SKU/barcode.
+
+Actual barcode bars/modules must scale correctly when sticker width changes.
+
+Do not merely enlarge the SVG container while leaving barcode geometry unchanged.
+
+Maintain:
+- Correct SVG viewBox and dimensions.
+- Barcode quiet zone.
+- Scannability.
+- Physical print dimensions.
+- Accurate preview.
+- Correct print scaling.
+
+Avoid unexpected browser print margins or scaling.
+
+Do not mark this feature complete until actual physical printing and scanning are tested.
+
+### 15. POS Module
+
+Build a complete Point of Sale system.
+
+Features:
+- Barcode scanning.
+- Product search.
+- Cart.
+- Repeated barcode scan increases quantity.
+- Stock validation.
+- Quantity update.
+- Remove cart item.
+- Hold sale.
+- Resume sale.
+- Cancel sale.
+- Discount.
+- Tax/VAT.
+- Customer selection.
+- Checkout.
+
+Payment methods must be dynamic through Settings.
+
+Examples:
+- Cash
+- Card
+- Mobile Banking
+- Bank Transfer
+- Credit/Due
+- Split Payment
+
+Support:
+- Partial payments.
+- Paid amount.
+- Due amount.
+- Change amount.
+- Payment history.
+- Multiple payment methods in one sale.
+
+### 16. Cash Register
+
+Support:
+- Opening cash.
+- Cash in.
+- Cash out.
+- Expenses.
+- Shift start.
+- Shift end.
+- Expected closing cash.
+- Actual closing cash.
+- Cash difference.
+- Cashier reports.
+
+Restrict operations using permissions.
+
+### 17. Receipt and Invoice
+
+Receipt must support:
+- 80 mm paper.
+- Automatic content-dependent height.
+- Print preview.
+- Reprint.
+- Optional automatic printing.
+
+Receipt fields must be configurable from Settings.
+
+Examples:
+- Shop logo
+- Shop name
+- Address
+- Phone
+- Tax/VAT number
+- Customer
+- Cashier
+- Invoice number
+- Products
+- Quantity
+- Unit price
+- Discount
+- Tax
+- Paid amount
+- Due amount
+- Footer message
+
+Allow configuration of:
+- Paper size
+- Font
+- Logo
+- Alignment
+- Margins
+- Header
+- Footer
+- Individual field visibility
+
+Printer-specific functionality must be implemented only where technically supported.
+
+### 18. Multi-Branch and Multi-Warehouse
+
+Support multiple branches/outlets and warehouses.
+
+Use one central MySQL database.
+
+Implement correct data isolation:
+- Branch
+- Warehouse
+- User access
+- Product stock
+- Sales
+- Purchases
+- Reports
+
+Users must only access the branches and warehouses authorized for them.
+
+### 19. Inventory and Stock Management
+
+Support:
+- Stock in/out
+- Stock adjustments
+- Stock transfers
+- Warehouse-wise stock
+- Branch-wise stock
+- Low-stock alerts
+- Stock history
+- Inventory valuation
+
+Every stock movement must be traceable.
+
+Never update stock without recording the appropriate transaction/history.
+
+### 20. Sales Management
+
+Support:
+- Sales listing
+- Sale details
+- Invoice
+- Payment history
+- Sales return
+- Refund
+- Exchange
+- Customer balance
+- Due collection
+
+Transactions must synchronize:
+- Stock
+- Customer balances
+- Payments
+- Accounting
+- Reports
+
+Use database transactions and prevent duplicate posting.
+
+### 21. Purchase and Supplier Management
+
+Support:
+- Supplier management
+- Purchase creation
+- Purchase details
+- Purchase payments
+- Partial payments
+- Purchase returns
+- Supplier balances
+- Warehouse stock updates
+
+Transactions must synchronize stock, payments, supplier balances and accounting correctly.
+
+### 22. Costing and Profit Calculation
+
+Historical profit must use the product cost at the time of sale, not the current purchase price.
+
+Choose and implement a proper costing method such as FIFO or Weighted Average after analyzing the project requirements.
+
+Do not silently hardcode a costing method.
+
+Sales returns, purchase returns and stock adjustments must update costing and financial records correctly.
+
+### 23. Finance and Accounting
+
+Implement appropriate accounting and financial records.
+
+Support:
+- Income
+- Expenses
+- Cash and bank accounts
+- Payment records
+- Customer receivables
+- Supplier payables
+- Profit and loss
+- Financial summaries
+
+Financial operations must be consistent and auditable.
+
+Avoid duplicate transactions and double posting.
+
+### 24. Dashboard, Reports and Analytics
+
+Dashboard must use actual database data.
+
+Support configurable widgets and charts.
+
+Examples:
+- Daily sales
+- Monthly sales
+- Yearly sales
+- Total purchases
+- Expenses
+- Gross profit
+- Net profit
+- Due amount
+- Stock summary
+- Best-selling products
+- Low-stock products
+- Sales comparisons
+
+Charts:
+- Bar
+- Line
+- Pie
+- Doughnut
+- Area
+- Comparison
+
+Allow users with appropriate permissions to configure which dashboard widgets are visible.
+
+Reports must support:
+- Daily
+- Weekly
+- Monthly
+- Yearly
+- Custom date range
+- Product
+- Category
+- Brand
+- Customer
+- Cashier
+- Branch
+- Warehouse
+- Payment method
+- Tax
+- Discount
+- Returns
+- Due
+- COGS
+- Gross profit
+- Net profit
+- Expenses
+
+All report values must come from real database calculations. Never use static placeholder values.
+
+### 25. Settings Module
+
+Settings must provide centralized configuration for business operations.
+
+Include relevant settings for:
+- Company/shop information
+- Branches
+- Warehouses
+- Roles
+- Permissions
+- Designations
+- Payment methods
+- Taxes
+- Discounts
+- Currency
+- Receipt
+- Barcode stickers
+- Dashboard widgets
+- POS configuration
+- Other configurable business options
+
+Use proper validation and authorization.
+
+### 26. Database Safety and Data Integrity
+
+Never:
+- Run migrate:fresh on the existing database.
+- Run db:wipe.
+- Drop existing tables without explicit approval.
+- Delete production data for testing.
+- Run DatabaseSeeder blindly.
+- Change existing records unnecessarily.
+
+Use safe migrations and reversible changes where possible.
+
+Use database transactions for operations involving multiple related tables.
+
+Validate foreign keys and prevent orphaned records.
+
+Preserve existing users, passwords, roles, permissions and business records.
+
+### 27. Testing and Completion Criteria
+
+A module is not complete merely because its page looks correct.
+
+For each module, verify:
+- Create
+- Read
+- Update
+- Delete
+- Validation
+- Permissions
+- Search
+- Sorting
+- Pagination
+- Column visibility
+- Responsive layout
+- Error handling
+- Database consistency
+- Related modules
+- Direct URL protection
+
+Run appropriate Laravel tests and syntax checks.
+
+Test actual user workflows.
+
+Fix discovered bugs before declaring the module complete.
+
+Do not claim physical printer/scanner behavior is verified without actual testing.
+
+### 28. GitHub Workflow — Very Important
+
+Repository:
+https://github.com/Github-Sabbir/POS_APP_ONE
+
+The user wants Git operations only after an entire functional module is complete and tested.
+
+Example: Unit Module.
+
+Complete all related work first:
+- Unit Blade pages
+- Controller functions
+- Model or migration changes if required
+- Create
+- Edit
+- Update
+- Delete
+- Validation
+- Permissions
+- Navigation
+- Search
+- Sorting
+- Pagination
+- Column visibility
+- Testing
+
+Only after the complete Unit Module works correctly should Git commit and push be performed.
+
+Use:
+git add .
+git commit -m "Complete Unit Module"
+git push
+
+Do not run Git commands after every small change.
+
+Do not commit incomplete modules.
+
+Before using git add ., check that .gitignore excludes:
+- .env
+- Passwords and secrets
+- Database backups
+- vendor/
+- node_modules/
+- Logs
+- Generated/private files
+
+The user specifically prefers git add . rather than listing every changed file.
+
+Never add extra files merely to document work completed or pending.
+
+Do not create progress logs, work-history files or README progress notes.
+
+Only create or modify files necessary for actual application functionality.
+
+If direct GitHub write access is connected and available, use it only within the user's authorization and preserve the same module-completion workflow. Never claim a push succeeded without confirmation.
+
+### 29. Communication Style
+
+Communicate in simple Bangla/Banglish.
+
+Give one command or one practical step at a time.
+
+When a file needs replacement:
+- State its exact path.
+- Provide the complete updated file when appropriate.
+- Explain what the change does.
+- Tell the user how to test it.
+
+Do not overwhelm the user with unrelated commands.
+
+Do not ask the user to repeat requirements already established in the project context.
+
+### 30. Final Principle
+
+The goal is a stable, secure, professional, complete ERP/POS system built on the existing POS_APP_ONE project.
+
+Preserve existing working functionality.
+
+Avoid unnecessary rewrites.
+
+Never sacrifice data safety, security, correctness or maintainability for speed.
+
+Think carefully, inspect thoroughly, implement methodically, and test before declaring work complete.
