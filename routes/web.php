@@ -4,7 +4,6 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CategoryController;
-use App\Http\Controllers\EmployeeController;
 
 // Protected Application Routes
 Route::middleware([
@@ -31,13 +30,6 @@ Route::middleware([
 
     // Category Management
     Route::resource('categories', CategoryController::class);
-
-    // Brand Management
     Route::resource('brands', \App\Http\Controllers\BrandController::class);
-
-    // Unit Management
     Route::resource('units', \App\Http\Controllers\UnitController::class);
-
-    // Employee Management
-    Route::resource('employees', EmployeeController::class);
 });
